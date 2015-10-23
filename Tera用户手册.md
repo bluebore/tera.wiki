@@ -1,3 +1,4 @@
+#基本介绍
 ## Tera是什么
 Tera是一个分布式结构化数据库,Tera中的数据以“表”为单位存放数据,每个表包含若干条"记录",每条记录包含一个"行健"(RowKey)和若干"列"，记录间按行健有序,行健可以是任意字符串,每列都包含一个"列名"(Column)和若干个"列值"(Value),多个每个列值上都附有一个时间戳(Timestamp).
 
@@ -11,7 +12,15 @@ Tera适用于需要数据持久存储,并需要高效顺序或随机访问的场
 ## Tera的扩展性  
 Tera可以将单机性能水平扩展至几千台机器,在当前生产环境中,Tera单机群2000台机器.
 
-## Tera使用中的注意事项  
+# 使用Tera
+## 编译、搭建
+编译Tera，参考https://github.com/baidu/tera/blob/master/BUILD  
+搭建Tera，参考https://github.com/baidu/tera/blob/master/doc/cluster_setup.md  
+Tera的配置说明，参考https://github.com/baidu/tera/blob/master/doc/tera_flag.md  
+TeraClient使用，参考https://github.com/baidu/tera/blob/master/doc/teracli.md  
+TeraSDK使用，参考https://github.com/baidu/tera/wiki/%E4%B8%BB%E8%A6%81API%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95  
+
+## 使用注意事项  
 1. 注意Rowkey的设计,避免全局的顺序写入.  
 因为Tera表是全局序的,Tera将一个表格按rowkey划分成多个区间,如果用当前时间作为rowkey,会导致所有的写操作都落入最后一个区间,相当于只有一台机器在服务,完全无法发挥出集群的性能.Tera的按负载自动分片无法解决这个问题,因为无论怎么分,用户都只写入最后一个分片.  
 2. 尽量选择IO性能高的机器搭建tera的TabletServer.  
