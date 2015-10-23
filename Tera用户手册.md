@@ -26,3 +26,6 @@ LG即Localitygroup、局部性群组，是对存储的一个优化。设想，�
 3. scan接口描述中在设置区间返回后，做了下面两个add，desc->AddColumnFamily("family21");desc->AddColumn("family22", "qualifier22");是指定scan的列么？如果不指定，可以scan整行么？scan多列之后，如何从result_stream中读某列数据？  
 AddColumnFamily是指定要scan的列族，如果指定就只scan出特定列族，如果不指定，会scan出整行，起一个过滤器的作用。
 scan多列后，可以使用ResultStream的ToMap接口读取，也可以用Next遍历，找到某列数据。
+4. sdk中有tera.h，有tera_easy.h……这几个不同的头文件分别有什么用？
+Tera的标准SDK在tera.h中，推荐用户使用，tera_easy.h是一个简化后的sdk，功能有限，一般用户不需要关注。
+TeraSDK的使用，参见文档 https://github.com/baidu/tera/wiki/%E4%B8%BB%E8%A6%81API%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95
